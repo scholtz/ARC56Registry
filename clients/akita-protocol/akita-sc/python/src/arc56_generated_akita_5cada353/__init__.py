@@ -94,6 +94,7 @@ from . import MockBigWallet_c949483a as MockBigWallet_c949483a
 from . import MockAdmitDelegate_431bca3f as MockAdmitDelegate_431bca3f
 from . import MockRegistryCaller_f55d5fee as MockRegistryCaller_f55d5fee
 from . import MockAkitaDAO_f90ad822 as MockAkitaDAO_f90ad822
+from . import MockDualStake_49f22485 as MockDualStake_49f22485
 from . import MockEscrowOwner_90cc0e19 as MockEscrowOwner_90cc0e19
 from . import MockFakeDAO_eccfe804 as MockFakeDAO_eccfe804
 from . import MockFakeUpdatableWallet_5ea78f79 as MockFakeUpdatableWallet_5ea78f79
