@@ -97,6 +97,7 @@ export * as MockAdmitDelegate_431bca3f from './MockAdmitDelegate_431bca3f';
 export * as MockRegistryCaller_f55d5fee from './MockRegistryCaller_f55d5fee';
 export * as MockSmartAsa_eb679860 from './MockSmartAsa_eb679860';
 export * as MockAkitaDAO_f90ad822 from './MockAkitaDAO_f90ad822';
+export * as MockDualStake_49f22485 from './MockDualStake_49f22485';
 export * as MockEscrowOwner_90cc0e19 from './MockEscrowOwner_90cc0e19';
 export * as MockFakeDAO_eccfe804 from './MockFakeDAO_eccfe804';
 export * as MockFakeUpdatableWallet_5ea78f79 from './MockFakeUpdatableWallet_5ea78f79';
