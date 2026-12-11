@@ -1,0 +1,360 @@
+{
+  "name": "Updater",
+  "methods": [
+    {
+      "name": "create",
+      "args": [
+        { "type": "address[]", "name": "admins" },
+        { "type": "address", "name": "guardian" },
+        { "type": "uint64", "name": "registry" },
+        { "type": "uint64", "name": "delegation" }
+      ],
+      "returns": { "type": "void" },
+      "actions": { "create": ["NoOp"], "call": [] },
+      "readonly": false,
+      "events": [],
+      "recommendations": {}
+    },
+    {
+      "name": "setSmallPolicy",
+      "args": [
+        { "type": "uint64", "name": "sequence" },
+        { "type": "uint64", "name": "ordinary" },
+        { "type": "uint64", "name": "maximum" },
+        { "type": "uint64", "name": "threshold" }
+      ],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "Vote",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        },
+        {
+          "name": "SmallPolicyChanged",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "uint64", "name": "field3" },
+            { "type": "uint64", "name": "field4" }
+          ]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "setGrowthReserve",
+      "args": [{ "type": "uint64", "name": "sequence" }, { "type": "uint64", "name": "basisPoints" }],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "Vote",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        },
+        {
+          "name": "GrowthReserveChanged",
+          "args": [{ "type": "uint64", "name": "field1" }, { "type": "uint64", "name": "field2" }]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "withdrawVote",
+      "args": [{ "type": "uint64", "name": "sequence" }],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "VoteWithdrawn",
+          "args": [{ "type": "uint64", "name": "field1" }, { "type": "uint64", "name": "field2" }]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "approveRelease",
+      "args": [
+        { "type": "uint64", "name": "sequence" },
+        { "type": "byte[32]", "name": "target" },
+        { "type": "byte[32]", "name": "manifest" }
+      ],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "Vote",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        },
+        {
+          "name": "ReleaseApproved",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "byte[32]", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "removeRelease",
+      "args": [{ "type": "uint64", "name": "sequence" }, { "type": "byte[32]", "name": "target" }],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "Vote",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        },
+        {
+          "name": "ReleaseRemoved",
+          "args": [{ "type": "uint64", "name": "field1" }, { "type": "byte[32]", "name": "field2" }]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "replaceAdmins",
+      "args": [{ "type": "uint64", "name": "sequence" }, { "type": "address[]", "name": "admins" }],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "Vote",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        },
+        {
+          "name": "RosterChanged",
+          "args": [{ "type": "uint64", "name": "field1" }, { "type": "byte[32]", "name": "field2" }]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "rotateGuardian",
+      "args": [{ "type": "uint64", "name": "sequence" }, { "type": "address", "name": "guardian" }],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "Vote",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        },
+        {
+          "name": "GuardianChanged",
+          "args": [{ "type": "uint64", "name": "field1" }, { "type": "address", "name": "field2" }]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "pause",
+      "args": [],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        { "name": "Paused", "args": [{ "type": "uint64", "name": "field1" }, { "type": "address", "name": "field2" }] }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "resume",
+      "args": [{ "type": "uint64", "name": "sequence" }],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "Vote",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" }
+          ]
+        },
+        { "name": "Resumed", "args": [{ "type": "uint64", "name": "field1" }] }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "bookNative",
+      "args": [
+        { "type": "byte[32]", "name": "target" },
+        { "type": "byte[32]", "name": "approvalId" },
+        { "type": "byte[32]", "name": "consent" },
+        { "type": "uint64", "name": "until" },
+        { "type": "byte[]", "name": "members" },
+        { "type": "byte[]", "name": "grants" },
+        { "type": "uint64", "name": "requested" }
+      ],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "GateOpened",
+          "args": [
+            { "type": "address", "name": "field1" },
+            { "type": "byte[32]", "name": "field2" },
+            { "type": "uint64", "name": "field3" },
+            { "type": "uint64", "name": "field4" }
+          ]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "bookReti",
+      "args": [
+        { "type": "byte[32]", "name": "target" },
+        { "type": "byte[32]", "name": "approvalId" },
+        { "type": "byte[32]", "name": "consent" },
+        { "type": "uint64", "name": "until" },
+        { "type": "uint64", "name": "validator" },
+        { "type": "uint64", "name": "node" },
+        { "type": "byte[24]", "name": "expected" },
+        { "type": "byte[32]", "name": "grant" },
+        { "type": "uint64", "name": "requested" }
+      ],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [
+        {
+          "name": "RetiGateOpened",
+          "args": [
+            { "type": "uint64", "name": "field1" },
+            { "type": "uint64", "name": "field2" },
+            { "type": "byte[32]", "name": "field3" },
+            { "type": "uint64", "name": "field4" }
+          ]
+        }
+      ],
+      "recommendations": {}
+    },
+    {
+      "name": "cancelReti",
+      "args": [
+        { "type": "uint64", "name": "validator" },
+        { "type": "uint64", "name": "node" },
+        { "type": "byte[24]", "name": "expected" },
+        { "type": "byte[32]", "name": "grant" }
+      ],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [],
+      "recommendations": {}
+    },
+    {
+      "name": "cancel",
+      "args": [{ "type": "byte[]", "name": "members" }, { "type": "byte[]", "name": "grants" }],
+      "returns": { "type": "void" },
+      "actions": { "create": [], "call": ["NoOp"] },
+      "readonly": false,
+      "events": [{ "name": "GateCancelled", "args": [{ "type": "address", "name": "field1" }] }],
+      "recommendations": {}
+    }
+  ],
+  "events": [
+    {
+      "name": "Vote",
+      "args": [
+        { "type": "uint64", "name": "field1" },
+        { "type": "uint64", "name": "field2" },
+        { "type": "byte[32]", "name": "field3" }
+      ]
+    },
+    {
+      "name": "SmallPolicyChanged",
+      "args": [
+        { "type": "uint64", "name": "field1" },
+        { "type": "uint64", "name": "field2" },
+        { "type": "uint64", "name": "field3" },
+        { "type": "uint64", "name": "field4" }
+      ]
+    },
+    {
+      "name": "GrowthReserveChanged",
+      "args": [{ "type": "uint64", "name": "field1" }, { "type": "uint64", "name": "field2" }]
+    },
+    {
+      "name": "VoteWithdrawn",
+      "args": [{ "type": "uint64", "name": "field1" }, { "type": "uint64", "name": "field2" }]
+    },
+    {
+      "name": "ReleaseApproved",
+      "args": [
+        { "type": "uint64", "name": "field1" },
+        { "type": "byte[32]", "name": "field2" },
+        { "type": "byte[32]", "name": "field3" }
+      ]
+    },
+    {
+      "name": "ReleaseRemoved",
+      "args": [{ "type": "uint64", "name": "field1" }, { "type": "byte[32]", "name": "field2" }]
+    },
+    {
+      "name": "RosterChanged",
+      "args": [{ "type": "uint64", "name": "field1" }, { "type": "byte[32]", "name": "field2" }]
+    },
+    {
+      "name": "GuardianChanged",
+      "args": [{ "type": "uint64", "name": "field1" }, { "type": "address", "name": "field2" }]
+    },
+    { "name": "Paused", "args": [{ "type": "uint64", "name": "field1" }, { "type": "address", "name": "field2" }] },
+    { "name": "Resumed", "args": [{ "type": "uint64", "name": "field1" }] },
+    {
+      "name": "GateOpened",
+      "args": [
+        { "type": "address", "name": "field1" },
+        { "type": "byte[32]", "name": "field2" },
+        { "type": "uint64", "name": "field3" },
+        { "type": "uint64", "name": "field4" }
+      ]
+    },
+    {
+      "name": "RetiGateOpened",
+      "args": [
+        { "type": "uint64", "name": "field1" },
+        { "type": "uint64", "name": "field2" },
+        { "type": "byte[32]", "name": "field3" },
+        { "type": "uint64", "name": "field4" }
+      ]
+    },
+    { "name": "GateCancelled", "args": [{ "type": "address", "name": "field1" }] }
+  ]
+}
