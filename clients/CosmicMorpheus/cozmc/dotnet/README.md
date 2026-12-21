@@ -41,6 +41,7 @@ var client = new MockBeaconProxy(algod, appId: 123456789);
 | Namespace | Class | Source ARC-56 spec |
 | --- | --- | --- |
 | `Arc56.Generated.CosmicMorpheus.cozmc.MockBeacon_5ebb5c14` | `MockBeaconProxy` | [https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/MockBeacon.arc56.json](https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/MockBeacon.arc56.json) |
+| `Arc56.Generated.CosmicMorpheus.cozmc.Slingshot_0aad6ffb` | `SlingshotProxy` | [https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/Slingshot.arc56.json](https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/Slingshot.arc56.json) |
 
 ## Versioning
 
