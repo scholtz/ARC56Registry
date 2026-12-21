@@ -51,6 +51,7 @@ every other contract includes a working `Factory`.
 | Module | Client class | Source ARC-56 spec |
 | --- | --- | --- |
 | `MockBeacon_5ebb5c14` | `MockBeaconClient` | [https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/MockBeacon.arc56.json](https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/MockBeacon.arc56.json) |
+| `Slingshot_0aad6ffb` | `SlingshotClient` | [https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/Slingshot.arc56.json](https://raw.githubusercontent.com/CosmicMorpheus/cozmc/HEAD/contracts/slingshot/artifacts/Slingshot.arc56.json) |
 
 ## Versioning
 
