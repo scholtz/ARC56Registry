@@ -1,0 +1,153 @@
+{
+    "name": "BearReader",
+    "structs": {},
+    "methods": [
+        {
+            "name": "count",
+            "args": [
+                {
+                    "type": "uint64",
+                    "name": "storeApp"
+                },
+                {
+                    "type": "byte[32]",
+                    "name": "expectedHash"
+                },
+                {
+                    "type": "string",
+                    "name": "path"
+                }
+            ],
+            "returns": {
+                "type": "uint64"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": true,
+            "events": [],
+            "recommendations": {}
+        }
+    ],
+    "arcs": [
+        22,
+        28
+    ],
+    "desc": "Example consumer proving a schema-pinned foreign Crate box read.",
+    "networks": {},
+    "state": {
+        "schema": {
+            "global": {
+                "ints": 0,
+                "bytes": 0
+            },
+            "local": {
+                "ints": 0,
+                "bytes": 0
+            }
+        },
+        "keys": {
+            "global": {},
+            "local": {},
+            "box": {}
+        },
+        "maps": {
+            "global": {},
+            "local": {},
+            "box": {}
+        }
+    },
+    "bareActions": {
+        "create": [
+            "NoOp"
+        ],
+        "call": []
+    },
+    "sourceInfo": {
+        "approval": {
+            "sourceInfo": [
+                {
+                    "pc": [
+                        116
+                    ],
+                    "errorMessage": "bear box does not exist"
+                },
+                {
+                    "pc": [
+                        67,
+                        135
+                    ],
+                    "errorMessage": "invalid array length header"
+                },
+                {
+                    "pc": [
+                        140
+                    ],
+                    "errorMessage": "invalid number of bytes for Bear"
+                },
+                {
+                    "pc": [
+                        75
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>"
+                },
+                {
+                    "pc": [
+                        61
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>"
+                },
+                {
+                    "pc": [
+                        48
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.uint64"
+                },
+                {
+                    "pc": [
+                        127
+                    ],
+                    "errorMessage": "invalid tail pointer at index 1 of (uint64,(len+utf8[]))"
+                },
+                {
+                    "pc": [
+                        122
+                    ],
+                    "errorMessage": "invalid tuple encoding"
+                },
+                {
+                    "pc": [
+                        107
+                    ],
+                    "errorMessage": "schema hash mismatch"
+                }
+            ],
+            "pcOffsetMethod": "none"
+        },
+        "clear": {
+            "sourceInfo": [],
+            "pcOffsetMethod": "none"
+        }
+    },
+    "source": {
+        "approval": "I3ByYWdtYSB2ZXJzaW9uIDEzCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCiNwcmFnbWEgYXV0b3NhbHQgZmFsc2UKCi8vIEBhbGdvcmFuZGZvdW5kYXRpb24vYWxnb3JhbmQtdHlwZXNjcmlwdC9hcmM0L2luZGV4LmQudHM6OkNvbnRyYWN0LmFwcHJvdmFsUHJvZ3JhbSgpIC0+IHVpbnQ2NDoKbWFpbjoKICAgIGludGNibG9jayAwIDggMQogICAgLy8gc3JjL2JlYXItcmVhZGVyLmFsZ28udHM6MTcKICAgIC8vIGV4cG9ydCBjbGFzcyBCZWFyUmVhZGVyIGV4dGVuZHMgQ29udHJhY3QgewogICAgdHhuIE51bUFwcEFyZ3MKICAgIGJ6IG1haW5fX19hbGdvdHNfXy5kZWZhdWx0Q3JlYXRlQDUKICAgIHB1c2hieXRlcyAweDZhYjlmODgwIC8vIG1ldGhvZCAiY291bnQodWludDY0LGJ5dGVbMzJdLHN0cmluZyl1aW50NjQiCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAwCiAgICBtYXRjaCBtYWluX2NvdW50X3JvdXRlQDMKICAgIGVycgoKbWFpbl9jb3VudF9yb3V0ZUAzOgogICAgLy8gc3JjL2JlYXItcmVhZGVyLmFsZ28udHM6MTgKICAgIC8vIEBhYmltZXRob2QoeyByZWFkb25seTogdHJ1ZSB9KQogICAgdHhuIE9uQ29tcGxldGlvbgogICAgIQogICAgdHhuIEFwcGxpY2F0aW9uSUQKICAgICYmCiAgICBhc3NlcnQKICAgIGIgY291bnQKCm1haW5fX19hbGdvdHNfXy5kZWZhdWx0Q3JlYXRlQDU6CiAgICAvLyBzcmMvYmVhci1yZWFkZXIuYWxnby50czoxNwogICAgLy8gZXhwb3J0IGNsYXNzIEJlYXJSZWFkZXIgZXh0ZW5kcyBDb250cmFjdCB7CiAgICB0eG4gT25Db21wbGV0aW9uCiAgICAhCiAgICB0eG4gQXBwbGljYXRpb25JRAogICAgIQogICAgJiYKICAgIHJldHVybgoKCi8vIHNyYy9iZWFyLXJlYWRlci5hbGdvLnRzOjpCZWFyUmVhZGVyLmNvdW50W3JvdXRpbmddKCkgLT4gdm9pZDoKY291bnQ6CiAgICAvLyBzcmMvYmVhci1yZWFkZXIuYWxnby50czoxOAogICAgLy8gQGFiaW1ldGhvZCh7IHJlYWRvbmx5OiB0cnVlIH0pCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBkdXAKICAgIGxlbgogICAgaW50Y18xIC8vIDgKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQudWludDY0CiAgICBidG9pCiAgICBkdXAKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDIKICAgIGR1cAogICAgY292ZXIgMwogICAgbGVuCiAgICBwdXNoaW50IDMyCiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnN0YXRpY19hcnJheTxhcmM0LnVpbnQ4LCAzMj4KICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDMKICAgIGR1cAogICAgaW50Y18wIC8vIDAKICAgIGV4dHJhY3RfdWludDE2IC8vIG9uIGVycm9yOiBpbnZhbGlkIGFycmF5IGxlbmd0aCBoZWFkZXIKICAgIHB1c2hpbnQgMgogICAgKwogICAgZGlnIDEKICAgIGxlbgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5keW5hbWljX2FycmF5PGFyYzQudWludDg+CiAgICBleHRyYWN0IDIgMAogICAgc3dhcAogICAgLy8gc3JjL2JlYXItcmVhZGVyLmFsZ28udHM6MjIKICAgIC8vIEJ5dGVzKCJzY2hlbWFfaGFzaCIpLAogICAgcHVzaGJ5dGVzICJzY2hlbWFfaGFzaCIKICAgIC8vIHNyYy9iZWFyLXJlYWRlci5hbGdvLnRzOjIwLTIzCiAgICAvLyBjb25zdCBbc3RvcmVkSGFzaCwgaGFzU2NoZW1hSGFzaF0gPSBvcC5BcHBHbG9iYWwuZ2V0RXhCeXRlcygKICAgIC8vICAgc3RvcmVBcHAsCiAgICAvLyAgIEJ5dGVzKCJzY2hlbWFfaGFzaCIpLAogICAgLy8gKTsKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBzd2FwCiAgICBjb3ZlciAzCiAgICAvLyBzcmMvYmVhci1yZWFkZXIuYWxnby50czoyNQogICAgLy8gaGFzU2NoZW1hSGFzaCAmJiBzdG9yZWRIYXNoID09PSBleHBlY3RlZEhhc2gsCiAgICBieiBjb3VudF9ib29sX2ZhbHNlQDQKICAgIGRpZyAyCiAgICBkaWcgNAogICAgPT0KICAgIGJ6IGNvdW50X2Jvb2xfZmFsc2VANAogICAgaW50Y18yIC8vIDEKCmNvdW50X2Jvb2xfbWVyZ2VANToKICAgIC8vIHNyYy9iZWFyLXJlYWRlci5hbGdvLnRzOjI0LTI3CiAgICAvLyBhc3NlcnQoCiAgICAvLyAgIGhhc1NjaGVtYUhhc2ggJiYgc3RvcmVkSGFzaCA9PT0gZXhwZWN0ZWRIYXNoLAogICAgLy8gICAic2NoZW1hIGhhc2ggbWlzbWF0Y2giLAogICAgLy8gKTsKICAgIGFzc2VydCAvLyBzY2hlbWEgaGFzaCBtaXNtYXRjaAogICAgLy8gc3JjL2JlYXItcmVhZGVyLmFsZ28udHM6MjkKICAgIC8vIGNvbnN0IFtlbmNvZGVkQmVhciwgZXhpc3RzXSA9IG9wLkFwcEJveC5nZXQoc3RvcmVBcHAsIEJ5dGVzKGBvXyR7cGF0aH1gKSk7CiAgICBwdXNoYnl0ZXMgIm9fIgogICAgc3dhcAogICAgY29uY2F0CiAgICBhcHBfYm94X2dldAogICAgLy8gc3JjL2JlYXItcmVhZGVyLmFsZ28udHM6MzAKICAgIC8vIGFzc2VydChleGlzdHMsICJiZWFyIGJveCBkb2VzIG5vdCBleGlzdCIpOwogICAgYXNzZXJ0IC8vIGJlYXIgYm94IGRvZXMgbm90IGV4aXN0CiAgICAvLyBzcmMvYmVhci1yZWFkZXIuYWxnby50czozMS0zMgogICAgLy8gcmV0dXJuIGFyYzQKICAgIC8vICAgLmNvbnZlcnRCeXRlczxCZWFyPihlbmNvZGVkQmVhciwgeyBzdHJhdGVneTogInZhbGlkYXRlIiB9KQogICAgZHVwCiAgICBsZW4KICAgIGRpZyAxCiAgICBpbnRjXzEgLy8gOAogICAgZXh0cmFjdF91aW50MTYgLy8gb24gZXJyb3I6IGludmFsaWQgdHVwbGUgZW5jb2RpbmcKICAgIGR1cAogICAgcHVzaGludCAxMAogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIHRhaWwgcG9pbnRlciBhdCBpbmRleCAxIG9mICh1aW50NjQsKGxlbit1dGY4W10pKQogICAgZGlnIDIKICAgIHN3YXAKICAgIGRpZyAyCiAgICBzdWJzdHJpbmczCiAgICBpbnRjXzAgLy8gMAogICAgZXh0cmFjdF91aW50MTYgLy8gb24gZXJyb3I6IGludmFsaWQgYXJyYXkgbGVuZ3RoIGhlYWRlcgogICAgcHVzaGludCAxMgogICAgKwogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgQmVhcgogICAgLy8gc3JjL2JlYXItcmVhZGVyLmFsZ28udHM6MzEtMzMKICAgIC8vIHJldHVybiBhcmM0CiAgICAvLyAgIC5jb252ZXJ0Qnl0ZXM8QmVhcj4oZW5jb2RlZEJlYXIsIHsgc3RyYXRlZ3k6ICJ2YWxpZGF0ZSIgfSkKICAgIC8vICAgLmNvdW50LmFzVWludDY0KCk7CiAgICBleHRyYWN0IDAgOAogICAgLy8gc3JjL2JlYXItcmVhZGVyLmFsZ28udHM6MTgKICAgIC8vIEBhYmltZXRob2QoeyByZWFkb25seTogdHJ1ZSB9KQogICAgcHVzaGJ5dGVzIDB4MTUxZjdjNzUKICAgIHN3YXAKICAgIGNvbmNhdAogICAgbG9nCiAgICBpbnRjXzIgLy8gMQogICAgcmV0dXJuCgpjb3VudF9ib29sX2ZhbHNlQDQ6CiAgICBpbnRjXzAgLy8gMAogICAgYiBjb3VudF9ib29sX21lcmdlQDUK",
+        "clear": "I3ByYWdtYSB2ZXJzaW9uIDEzCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCiNwcmFnbWEgYXV0b3NhbHQgZmFsc2UKCi8vIEBhbGdvcmFuZGZvdW5kYXRpb24vYWxnb3JhbmQtdHlwZXNjcmlwdC9iYXNlLWNvbnRyYWN0LmQudHM6OkJhc2VDb250cmFjdC5jbGVhclN0YXRlUHJvZ3JhbSgpIC0+IHVpbnQ2NDoKbWFpbjoKICAgIHB1c2hpbnQgMQogICAgcmV0dXJuCg=="
+    },
+    "byteCode": {
+        "approval": "DSADAAgBMRtBLoAEarn4gDYaAI4BAAEAMRkUMRgQREIQMRkUMRgUEEM2GgFJFSMSRBdJNhoCSU4DFYEgEkQ2GgNJIlmBAghLARUSRFcCAEyAC3NjaGVtYV9oYXNoZUxOA0FwSwJLBBJBYiREgAJvX0xQ1AZESRVLASNZSYEKEkRLAkxLAlIiWYEMCBJEVwAIgAQVH3x1TFCwJEMiQmE=",
+        "clear": "DYEBQw=="
+    },
+    "compilerInfo": {
+        "compiler": "puya",
+        "compilerVersion": {
+            "major": 5,
+            "minor": 10,
+            "patch": 1
+        }
+    },
+    "events": [],
+    "templateVariables": {}
+}
