@@ -26,11 +26,11 @@ exposes a `<Name>Proxy` class:
 
 ```csharp
 using Algorand.Algod;
-using Arc56.Generated.shore_technologies.storekit.Crate_dcc923b0;
+using Arc56.Generated.shore_technologies.storekit.BearReader_e596a5c4;
 
 using var httpClient = HttpClientConfigurator.ConfigureHttpClient(AlgodConfiguration.MainNet);
 var algod = new AlgodClient(httpClient);
-var client = new CrateProxy(algod, appId: 123456789);
+var client = new BearReaderProxy(algod, appId: 123456789);
 
 // call a contract method, e.g.:
 // var result = await client.SomeMethod(...);
@@ -40,6 +40,7 @@ var client = new CrateProxy(algod, appId: 123456789);
 
 | Namespace | Class | Source ARC-56 spec |
 | --- | --- | --- |
+| `Arc56.Generated.shore_technologies.storekit.BearReader_e596a5c4` | `BearReaderProxy` | [https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/BearReader.arc56.json](https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/BearReader.arc56.json) |
 | `Arc56.Generated.shore_technologies.storekit.Crate_dcc923b0` | `CrateProxy` | [https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Crate.arc56.json](https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Crate.arc56.json) |
 | `Arc56.Generated.shore_technologies.storekit.Registry_395b5d40` | `RegistryProxy` | [https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Registry.arc56.json](https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Registry.arc56.json) |
 
