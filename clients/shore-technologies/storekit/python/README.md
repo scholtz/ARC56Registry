@@ -24,10 +24,10 @@ instance of that contract, plus a `<Name>Factory` for deploying new instances.
 
 ```python
 from algokit_utils import AlgorandClient
-from arc56_generated_shore_1ba31ac1 import Crate_dcc923b0
+from arc56_generated_shore_1ba31ac1 import BearReader_e596a5c4
 
 algorand = AlgorandClient.mainnet()
-client = Crate_dcc923b0.CrateClient(
+client = BearReader_e596a5c4.BearReaderClient(
     algorand=algorand,
     app_id=123456789,
 )
@@ -50,6 +50,7 @@ every other contract includes a working `Factory`.
 
 | Module | Client class | Source ARC-56 spec |
 | --- | --- | --- |
+| `BearReader_e596a5c4` | `BearReaderClient` | [https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/BearReader.arc56.json](https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/BearReader.arc56.json) |
 | `Crate_dcc923b0` | `CrateClient` | [https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Crate.arc56.json](https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Crate.arc56.json) |
 | `Registry_395b5d40` | `RegistryClient` | [https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Registry.arc56.json](https://raw.githubusercontent.com/shore-technologies/storekit/HEAD/packages/contracts/artifacts/Registry.arc56.json) |
 
