@@ -28,6 +28,7 @@ from . import DualStakePlugin_56dc7af4 as DualStakePlugin_56dc7af4
 from . import GatePlugin_253f28e1 as GatePlugin_253f28e1
 from . import GuildPlugin_adac59ab as GuildPlugin_adac59ab
 from . import HaystackRouterPlugin_73f65c89 as HaystackRouterPlugin_73f65c89
+from . import InferencePlugin_3c0361e0 as InferencePlugin_3c0361e0
 from . import MarketplacePlugin_4fdad816 as MarketplacePlugin_4fdad816
 from . import MetaPlugin_dd22f43f as MetaPlugin_dd22f43f
 from . import Arc58NfdInstanceMock_1a921e76 as Arc58NfdInstanceMock_1a921e76
@@ -80,6 +81,9 @@ from . import StakingAmountGate_a35dc393 as StakingAmountGate_a35dc393
 from . import StakingPowerGate_8c715896 as StakingPowerGate_8c715896
 from . import SubscriptionStreakGate_4e7588d1 as SubscriptionStreakGate_4e7588d1
 from . import SubscriptionGate_38113c9f as SubscriptionGate_38113c9f
+from . import InferenceNetwork_adec43a8 as InferenceNetwork_adec43a8
+from . import MockInferenceDAO_4bb18cef as MockInferenceDAO_4bb18cef
+from . import MockInferenceSubscriptions_9271a739 as MockInferenceSubscriptions_9271a739
 from . import Listing_360feb0e as Listing_360feb0e
 from . import Marketplace_3bf71229 as Marketplace_3bf71229
 from . import MetaMerkles_71d741e4 as MetaMerkles_71d741e4

@@ -19,7 +19,7 @@ from algosdk.v2client.models import SimulateTraceConfig
 import algokit_utils
 from algokit_utils import AlgorandClient as _AlgoKitAlgorandClient
 
-_APP_SPEC_JSON = r"""{"arcs": [22, 28], "bareActions": {"call": [], "create": []}, "methods": [{"actions": {"call": [], "create": ["NoOp"]}, "args": [], "name": "create", "returns": {"type": "void"}, "events": [], "readonly": false, "recommendations": {}}, {"actions": {"call": ["NoOp"], "create": []}, "args": [{"type": "string", "name": "firstName"}, {"type": "uint64", "name": "firstAppId"}, {"type": "string", "name": "secondName"}, {"type": "uint64", "name": "secondAppId"}], "name": "configure", "returns": {"type": "void"}, "events": [], "readonly": false, "recommendations": {}}, {"actions": {"call": ["NoOp"], "create": []}, "args": [{"type": "string", "name": "nfdName"}, {"type": "uint64", "name": "nfdAppId"}], "name": "isValidNfdAppId", "returns": {"type": "bool"}, "events": [], "readonly": false, "recommendations": {}}], "name": "MockNfdPairRegistry", "state": {"keys": {"box": {}, "global": {"firstName": {"key": "Zmlyc3ROYW1l", "keyType": "AVMString", "valueType": "AVMString"}, "firstAppId": {"key": "Zmlyc3RBcHBJZA==", "keyType": "AVMString", "valueType": "AVMUint64"}, "secondName": {"key": "c2Vjb25kTmFtZQ==", "keyType": "AVMString", "valueType": "AVMString"}, "secondAppId": {"key": "c2Vjb25kQXBwSWQ=", "keyType": "AVMString", "valueType": "AVMUint64"}, "checkCount": {"key": "Y2hlY2tDb3VudA==", "keyType": "AVMString", "valueType": "AVMUint64"}, "lastCheckedAppId": {"key": "bGFzdENoZWNrZWQ=", "keyType": "AVMString", "valueType": "AVMUint64"}}, "local": {}}, "maps": {"box": {}, "global": {}, "local": {}}, "schema": {"global": {"bytes": 2, "ints": 4}, "local": {"bytes": 0, "ints": 0}}}, "structs": {}, "byteCode": {"approval": "CyAEAAECCCYGCWZpcnN0TmFtZQpmaXJzdEFwcElkCnNlY29uZE5hbWULc2Vjb25kQXBwSWQKY2hlY2tDb3VudAtsYXN0Q2hlY2tlZDEZFEQxGEEAFoICBA0mnXMES+IvxjYaAI4CACcAhwCABExcYbo2GgCOAQABACiAAGcpImcqgABnKyJnJwQiZycFImcjQzYaAUkiWSQISwEVEkRXAgA2GgJJFSUSRBc2GgNJIlkkCEsBFRJEVwIANhoESRUlEkQXMQAyCRJAABWAEUVSUjplcnJOb3RDcmVhdG9ysAAoTwRnKU8DZypPAmcrTGcjQzYaAUkiWSQISwEVEkRXAgBJNhoCSRUlEkQXSU4CIicEZUQjCCcETGcnBUxnIihlRBJBAAoiKWVESwESQAAUIiplREsCEkEAHSIrZURLARJBABMjgAEAIk8CVIAEFR98dUxQsCNDIkL/6g==", "clear": "C4EBQw=="}, "desc": "Test-only registry with two explicit valid name/app ID pairs. Named apart from\n`mocks/nfd/contract.algo.ts`'s `MockNfdRegistry`: generated clients share one flat SDK directory.", "events": [], "networks": {}, "source": {"approval": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYXJjNC9pbmRleC5kLnRzOjpDb250cmFjdC5hcHByb3ZhbFByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICBpbnRjYmxvY2sgMCAxIDIgOAogICAgYnl0ZWNibG9jayAiZmlyc3ROYW1lIiAiZmlyc3RBcHBJZCIgInNlY29uZE5hbWUiICJzZWNvbmRBcHBJZCIgImNoZWNrQ291bnQiICJsYXN0Q2hlY2tlZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE1CiAgICAvLyBleHBvcnQgY2xhc3MgTW9ja05mZFBhaXJSZWdpc3RyeSBleHRlbmRzIENvbnRyYWN0IHsKICAgIHR4biBPbkNvbXBsZXRpb24KICAgICEKICAgIGFzc2VydAogICAgdHhuIEFwcGxpY2F0aW9uSUQKICAgIGJ6IG1haW5fY3JlYXRlX05vT3BANgogICAgcHVzaGJ5dGVzcyAweDBkMjY5ZDczIDB4NGJlMjJmYzYgLy8gbWV0aG9kICJjb25maWd1cmUoc3RyaW5nLHVpbnQ2NCxzdHJpbmcsdWludDY0KXZvaWQiLCBtZXRob2QgImlzVmFsaWROZmRBcHBJZChzdHJpbmcsdWludDY0KWJvb2wiCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAwCiAgICBtYXRjaCBjb25maWd1cmUgaXNWYWxpZE5mZEFwcElkCiAgICBlcnIKCm1haW5fY3JlYXRlX05vT3BANjoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE1CiAgICAvLyBleHBvcnQgY2xhc3MgTW9ja05mZFBhaXJSZWdpc3RyeSBleHRlbmRzIENvbnRyYWN0IHsKICAgIHB1c2hieXRlcyAweDRjNWM2MWJhIC8vIG1ldGhvZCAiY3JlYXRlKCl2b2lkIgogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMAogICAgbWF0Y2ggY3JlYXRlCiAgICBlcnIKCgovLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo6TW9ja05mZFBhaXJSZWdpc3RyeS5jcmVhdGVbcm91dGluZ10oKSAtPiB2b2lkOgpjcmVhdGU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxNgogICAgLy8gZmlyc3ROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ2ZpcnN0TmFtZScgfSkKICAgIGJ5dGVjXzAgLy8gImZpcnN0TmFtZSIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjI1CiAgICAvLyB0aGlzLmZpcnN0TmFtZS52YWx1ZSA9ICcnCiAgICBwdXNoYnl0ZXMgIiIKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxNwogICAgLy8gZmlyc3RBcHBJZCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdmaXJzdEFwcElkJyB9KQogICAgYnl0ZWNfMSAvLyAiZmlyc3RBcHBJZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjI2CiAgICAvLyB0aGlzLmZpcnN0QXBwSWQudmFsdWUgPSAwCiAgICBpbnRjXzAgLy8gMAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE4CiAgICAvLyBzZWNvbmROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ3NlY29uZE5hbWUnIH0pCiAgICBieXRlY18yIC8vICJzZWNvbmROYW1lIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MjcKICAgIC8vIHRoaXMuc2Vjb25kTmFtZS52YWx1ZSA9ICcnCiAgICBwdXNoYnl0ZXMgIiIKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxOQogICAgLy8gc2Vjb25kQXBwSWQgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KHsga2V5OiAnc2Vjb25kQXBwSWQnIH0pCiAgICBieXRlY18zIC8vICJzZWNvbmRBcHBJZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjI4CiAgICAvLyB0aGlzLnNlY29uZEFwcElkLnZhbHVlID0gMAogICAgaW50Y18wIC8vIDAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoyMAogICAgLy8gY2hlY2tDb3VudCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdjaGVja0NvdW50JyB9KQogICAgYnl0ZWMgNCAvLyAiY2hlY2tDb3VudCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjI5CiAgICAvLyB0aGlzLmNoZWNrQ291bnQudmFsdWUgPSAwCiAgICBpbnRjXzAgLy8gMAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIxCiAgICAvLyBsYXN0Q2hlY2tlZEFwcElkID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ2xhc3RDaGVja2VkJyB9KQogICAgYnl0ZWMgNSAvLyAibGFzdENoZWNrZWQiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czozMAogICAgLy8gdGhpcy5sYXN0Q2hlY2tlZEFwcElkLnZhbHVlID0gMAogICAgaW50Y18wIC8vIDAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoyMwogICAgLy8gQGFiaW1ldGhvZCh7IG9uQ3JlYXRlOiAncmVxdWlyZScgfSkKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCgovLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo6TW9ja05mZFBhaXJSZWdpc3RyeS5jb25maWd1cmVbcm91dGluZ10oKSAtPiB2b2lkOgpjb25maWd1cmU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czozMy0zOAogICAgLy8gY29uZmlndXJlKAogICAgLy8gICBmaXJzdE5hbWU6IHN0cmluZywKICAgIC8vICAgZmlyc3RBcHBJZDogdWludDY0LAogICAgLy8gICBzZWNvbmROYW1lOiBzdHJpbmcsCiAgICAvLyAgIHNlY29uZEFwcElkOiB1aW50NjQsCiAgICAvLyApOiB2b2lkIHsKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDEKICAgIGR1cAogICAgaW50Y18wIC8vIDAKICAgIGV4dHJhY3RfdWludDE2IC8vIG9uIGVycm9yOiBpbnZhbGlkIGFycmF5IGxlbmd0aCBoZWFkZXIKICAgIGludGNfMiAvLyAyCiAgICArCiAgICBkaWcgMQogICAgbGVuCiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LmR5bmFtaWNfYXJyYXk8YXJjNC51aW50OD4KICAgIGV4dHJhY3QgMiAwCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAyCiAgICBkdXAKICAgIGxlbgogICAgaW50Y18zIC8vIDgKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQudWludDY0CiAgICBidG9pCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAzCiAgICBkdXAKICAgIGludGNfMCAvLyAwCiAgICBleHRyYWN0X3VpbnQxNiAvLyBvbiBlcnJvcjogaW52YWxpZCBhcnJheSBsZW5ndGggaGVhZGVyCiAgICBpbnRjXzIgLy8gMgogICAgKwogICAgZGlnIDEKICAgIGxlbgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5keW5hbWljX2FycmF5PGFyYzQudWludDg+CiAgICBleHRyYWN0IDIgMAogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgNAogICAgZHVwCiAgICBsZW4KICAgIGludGNfMyAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgYnRvaQogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MzkKICAgIC8vIGxvZ2dlZEFzc2VydChUeG4uc2VuZGVyID09PSBHbG9iYWwuY3JlYXRvckFkZHJlc3MsICdlcnJOb3RDcmVhdG9yJykKICAgIHR4biBTZW5kZXIKICAgIGdsb2JhbCBDcmVhdG9yQWRkcmVzcwogICAgPT0KICAgIGJueiBjb25maWd1cmVfYWZ0ZXJfYXNzZXJ0QDMKICAgIHB1c2hieXRlcyAiRVJSOmVyck5vdENyZWF0b3IiCiAgICBsb2cKICAgIGVyciAvLyBFUlI6ZXJyTm90Q3JlYXRvcgoKY29uZmlndXJlX2FmdGVyX2Fzc2VydEAzOgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MTYKICAgIC8vIGZpcnN0TmFtZSA9IEdsb2JhbFN0YXRlPHN0cmluZz4oeyBrZXk6ICdmaXJzdE5hbWUnIH0pCiAgICBieXRlY18wIC8vICJmaXJzdE5hbWUiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo0MAogICAgLy8gdGhpcy5maXJzdE5hbWUudmFsdWUgPSBmaXJzdE5hbWUKICAgIHVuY292ZXIgNAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE3CiAgICAvLyBmaXJzdEFwcElkID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ2ZpcnN0QXBwSWQnIH0pCiAgICBieXRlY18xIC8vICJmaXJzdEFwcElkIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDEKICAgIC8vIHRoaXMuZmlyc3RBcHBJZC52YWx1ZSA9IGZpcnN0QXBwSWQKICAgIHVuY292ZXIgMwogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE4CiAgICAvLyBzZWNvbmROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ3NlY29uZE5hbWUnIH0pCiAgICBieXRlY18yIC8vICJzZWNvbmROYW1lIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDIKICAgIC8vIHRoaXMuc2Vjb25kTmFtZS52YWx1ZSA9IHNlY29uZE5hbWUKICAgIHVuY292ZXIgMgogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE5CiAgICAvLyBzZWNvbmRBcHBJZCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdzZWNvbmRBcHBJZCcgfSkKICAgIGJ5dGVjXzMgLy8gInNlY29uZEFwcElkIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDMKICAgIC8vIHRoaXMuc2Vjb25kQXBwSWQudmFsdWUgPSBzZWNvbmRBcHBJZAogICAgc3dhcAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjMzLTM4CiAgICAvLyBjb25maWd1cmUoCiAgICAvLyAgIGZpcnN0TmFtZTogc3RyaW5nLAogICAgLy8gICBmaXJzdEFwcElkOiB1aW50NjQsCiAgICAvLyAgIHNlY29uZE5hbWU6IHN0cmluZywKICAgIC8vICAgc2Vjb25kQXBwSWQ6IHVpbnQ2NCwKICAgIC8vICk6IHZvaWQgewogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjpNb2NrTmZkUGFpclJlZ2lzdHJ5LmlzVmFsaWROZmRBcHBJZFtyb3V0aW5nXSgpIC0+IHZvaWQ6CmlzVmFsaWROZmRBcHBJZDoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjQ2CiAgICAvLyBpc1ZhbGlkTmZkQXBwSWQobmZkTmFtZTogc3RyaW5nLCBuZmRBcHBJZDogdWludDY0KTogYm9vbGVhbiB7CiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBkdXAKICAgIGludGNfMCAvLyAwCiAgICBleHRyYWN0X3VpbnQxNiAvLyBvbiBlcnJvcjogaW52YWxpZCBhcnJheSBsZW5ndGggaGVhZGVyCiAgICBpbnRjXzIgLy8gMgogICAgKwogICAgZGlnIDEKICAgIGxlbgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5keW5hbWljX2FycmF5PGFyYzQudWludDg+CiAgICBleHRyYWN0IDIgMAogICAgZHVwCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAyCiAgICBkdXAKICAgIGxlbgogICAgaW50Y18zIC8vIDgKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQudWludDY0CiAgICBidG9pCiAgICBkdXAKICAgIGNvdmVyIDIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjQ3CiAgICAvLyB0aGlzLmNoZWNrQ291bnQudmFsdWUgKz0gMQogICAgaW50Y18wIC8vIDAKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIwCiAgICAvLyBjaGVja0NvdW50ID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ2NoZWNrQ291bnQnIH0pCiAgICBieXRlYyA0IC8vICJjaGVja0NvdW50IgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDcKICAgIC8vIHRoaXMuY2hlY2tDb3VudC52YWx1ZSArPSAxCiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIEdsb2JhbFN0YXRlIGV4aXN0cwogICAgaW50Y18xIC8vIDEKICAgICsKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIwCiAgICAvLyBjaGVja0NvdW50ID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ2NoZWNrQ291bnQnIH0pCiAgICBieXRlYyA0IC8vICJjaGVja0NvdW50IgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDcKICAgIC8vIHRoaXMuY2hlY2tDb3VudC52YWx1ZSArPSAxCiAgICBzd2FwCiAgICBhcHBfZ2xvYmFsX3B1dAogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MjEKICAgIC8vIGxhc3RDaGVja2VkQXBwSWQgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KHsga2V5OiAnbGFzdENoZWNrZWQnIH0pCiAgICBieXRlYyA1IC8vICJsYXN0Q2hlY2tlZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjQ4CiAgICAvLyB0aGlzLmxhc3RDaGVja2VkQXBwSWQudmFsdWUgPSBuZmRBcHBJZAogICAgc3dhcAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjUxCiAgICAvLyAobmZkTmFtZSA9PT0gdGhpcy5maXJzdE5hbWUudmFsdWUgJiYgbmZkQXBwSWQgPT09IHRoaXMuZmlyc3RBcHBJZC52YWx1ZSkgfHwKICAgIGludGNfMCAvLyAwCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxNgogICAgLy8gZmlyc3ROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ2ZpcnN0TmFtZScgfSkKICAgIGJ5dGVjXzAgLy8gImZpcnN0TmFtZSIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjUxCiAgICAvLyAobmZkTmFtZSA9PT0gdGhpcy5maXJzdE5hbWUudmFsdWUgJiYgbmZkQXBwSWQgPT09IHRoaXMuZmlyc3RBcHBJZC52YWx1ZSkgfHwKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBhc3NlcnQgLy8gY2hlY2sgR2xvYmFsU3RhdGUgZXhpc3RzCiAgICA9PQogICAgYnogaXNWYWxpZE5mZEFwcElkX29yX2NvbnRkQDMKICAgIGludGNfMCAvLyAwCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxNwogICAgLy8gZmlyc3RBcHBJZCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdmaXJzdEFwcElkJyB9KQogICAgYnl0ZWNfMSAvLyAiZmlyc3RBcHBJZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjUxCiAgICAvLyAobmZkTmFtZSA9PT0gdGhpcy5maXJzdE5hbWUudmFsdWUgJiYgbmZkQXBwSWQgPT09IHRoaXMuZmlyc3RBcHBJZC52YWx1ZSkgfHwKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBhc3NlcnQgLy8gY2hlY2sgR2xvYmFsU3RhdGUgZXhpc3RzCiAgICBkaWcgMQogICAgPT0KICAgIGJueiBpc1ZhbGlkTmZkQXBwSWRfYm9vbF90cnVlQDUKCmlzVmFsaWROZmRBcHBJZF9vcl9jb250ZEAzOgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NTIKICAgIC8vIChuZmROYW1lID09PSB0aGlzLnNlY29uZE5hbWUudmFsdWUgJiYgbmZkQXBwSWQgPT09IHRoaXMuc2Vjb25kQXBwSWQudmFsdWUpCiAgICBpbnRjXzAgLy8gMAogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MTgKICAgIC8vIHNlY29uZE5hbWUgPSBHbG9iYWxTdGF0ZTxzdHJpbmc+KHsga2V5OiAnc2Vjb25kTmFtZScgfSkKICAgIGJ5dGVjXzIgLy8gInNlY29uZE5hbWUiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo1MgogICAgLy8gKG5mZE5hbWUgPT09IHRoaXMuc2Vjb25kTmFtZS52YWx1ZSAmJiBuZmRBcHBJZCA9PT0gdGhpcy5zZWNvbmRBcHBJZC52YWx1ZSkKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBhc3NlcnQgLy8gY2hlY2sgR2xvYmFsU3RhdGUgZXhpc3RzCiAgICBkaWcgMgogICAgPT0KICAgIGJ6IGlzVmFsaWROZmRBcHBJZF9ib29sX2ZhbHNlQDYKICAgIGludGNfMCAvLyAwCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxOQogICAgLy8gc2Vjb25kQXBwSWQgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KHsga2V5OiAnc2Vjb25kQXBwSWQnIH0pCiAgICBieXRlY18zIC8vICJzZWNvbmRBcHBJZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjUyCiAgICAvLyAobmZkTmFtZSA9PT0gdGhpcy5zZWNvbmROYW1lLnZhbHVlICYmIG5mZEFwcElkID09PSB0aGlzLnNlY29uZEFwcElkLnZhbHVlKQogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBHbG9iYWxTdGF0ZSBleGlzdHMKICAgIGRpZyAxCiAgICA9PQogICAgYnogaXNWYWxpZE5mZEFwcElkX2Jvb2xfZmFsc2VANgoKaXNWYWxpZE5mZEFwcElkX2Jvb2xfdHJ1ZUA1OgogICAgaW50Y18xIC8vIDEKCmlzVmFsaWROZmRBcHBJZF9ib29sX21lcmdlQDc6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo0NgogICAgLy8gaXNWYWxpZE5mZEFwcElkKG5mZE5hbWU6IHN0cmluZywgbmZkQXBwSWQ6IHVpbnQ2NCk6IGJvb2xlYW4gewogICAgcHVzaGJ5dGVzIDB4MDAKICAgIGludGNfMCAvLyAwCiAgICB1bmNvdmVyIDIKICAgIHNldGJpdAogICAgcHVzaGJ5dGVzIDB4MTUxZjdjNzUKICAgIHN3YXAKICAgIGNvbmNhdAogICAgbG9nCiAgICBpbnRjXzEgLy8gMQogICAgcmV0dXJuCgppc1ZhbGlkTmZkQXBwSWRfYm9vbF9mYWxzZUA2OgogICAgaW50Y18wIC8vIDAKICAgIGIgaXNWYWxpZE5mZEFwcElkX2Jvb2xfbWVyZ2VANwo=", "clear": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYmFzZS1jb250cmFjdC5kLnRzOjpCYXNlQ29udHJhY3QuY2xlYXJTdGF0ZVByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICBwdXNoaW50IDEKICAgIHJldHVybgo="}, "sourceInfo": {"approval": {"pcOffsetMethod": "none", "sourceInfo": [{"pc": [223], "errorMessage": "ERR:errNotCreator"}, {"pc": [274, 288, 296, 306, 316], "errorMessage": "check GlobalState exists"}, {"pc": [150, 175, 246], "errorMessage": "invalid array length header"}, {"pc": [157, 182, 253], "errorMessage": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>"}, {"pc": [168, 193, 265], "errorMessage": "invalid number of bytes for arc4.uint64"}]}, "clear": {"pcOffsetMethod": "none", "sourceInfo": []}}, "templateVariables": {}}"""
+_APP_SPEC_JSON = r"""{"arcs": [22, 28], "bareActions": {"call": [], "create": []}, "methods": [{"actions": {"call": [], "create": ["NoOp"]}, "args": [], "name": "create", "returns": {"type": "void"}, "events": [], "readonly": false, "recommendations": {}}, {"actions": {"call": ["NoOp"], "create": []}, "args": [{"type": "string", "name": "firstName"}, {"type": "uint64", "name": "firstAppId"}, {"type": "string", "name": "secondName"}, {"type": "uint64", "name": "secondAppId"}], "name": "configure", "returns": {"type": "void"}, "events": [], "readonly": false, "recommendations": {}}, {"actions": {"call": ["NoOp"], "create": []}, "args": [{"type": "uint64", "name": "usdCost"}], "name": "usdInMicroAlgo", "returns": {"type": "uint64"}, "desc": "One microAlgo a cent, and nothing costs less than 500.", "events": [], "readonly": false, "recommendations": {}}, {"actions": {"call": ["NoOp"], "create": []}, "args": [], "name": "getConstraints", "returns": {"type": "(uint64,uint64,uint64,address,uint64,uint64,uint64)", "struct": "Constraints"}, "events": [], "readonly": false, "recommendations": {}}, {"actions": {"call": ["NoOp"], "create": []}, "args": [{"type": "string", "name": "nfdName"}, {"type": "uint64", "name": "nfdAppId"}], "name": "isValidNfdAppId", "returns": {"type": "bool"}, "events": [], "readonly": false, "recommendations": {}}], "name": "MockNfdPairRegistry", "state": {"keys": {"box": {}, "global": {"firstName": {"key": "Zmlyc3ROYW1l", "keyType": "AVMString", "valueType": "AVMString"}, "firstAppId": {"key": "Zmlyc3RBcHBJZA==", "keyType": "AVMString", "valueType": "AVMUint64"}, "secondName": {"key": "c2Vjb25kTmFtZQ==", "keyType": "AVMString", "valueType": "AVMString"}, "secondAppId": {"key": "c2Vjb25kQXBwSWQ=", "keyType": "AVMString", "valueType": "AVMUint64"}, "checkCount": {"key": "Y2hlY2tDb3VudA==", "keyType": "AVMString", "valueType": "AVMUint64"}, "lastCheckedAppId": {"key": "bGFzdENoZWNrZWQ=", "keyType": "AVMString", "valueType": "AVMUint64"}}, "local": {}}, "maps": {"box": {}, "global": {}, "local": {}}, "schema": {"global": {"bytes": 2, "ints": 4}, "local": {"bytes": 0, "ints": 0}}}, "structs": {"Constraints": [{"name": "segmentPlatformCostInUsd", "type": "uint64"}, {"name": "segmentPlatformCostInAlgo", "type": "uint64"}, {"name": "maxYearsAllowed", "type": "uint64"}, {"name": "treasuryAddress", "type": "address"}, {"name": "expiredAuctionDuration", "type": "uint64"}, {"name": "expiredStartingPrice", "type": "uint64"}, {"name": "maxMintCarryCost", "type": "uint64"}]}, "byteCode": {"approval": "CyAEAAEIAiYHCWZpcnN0TmFtZQpmaXJzdEFwcElkCnNlY29uZE5hbWULc2Vjb25kQXBwSWQKY2hlY2tDb3VudAtsYXN0Q2hlY2tlZAQVH3x1MRkURDEYQQB9ggQEDSadcwShaAgBBHA7jOcES+IvxjYaAI4EAIAA4AABAO8AgFQVH3x1AAAAAAAAAfQAAAAAAAAB9AAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAmJaAAAAAAAAhB3iwI0OABExcYbo2GgCOAQABACiAAGcpImcqgABnKyJnJwQiZycFImcjQzYaAUkiWSUISwEVEkRXAgA2GgJJFSQSRBc2GgNJIlklCEsBFRJEVwIANhoESRUkEkQXMQAyCRJAABWAEUVSUjplcnJOb3RDcmVhdG9ysAAoTwRnKU8DZypPAmcrTGcjQzYaAUkVJBJEJwZMULAjQzYaAUkiWSUISwEVEkRXAgBJNhoCSRUkEkQXSU4CIicEZUQjCCcETGcnBUxnIihlRBJBAAoiKWVESwESQAAUIiplREsCEkEAGSIrZURLARJBAA8jgAEAIk8CVCcGTFCwI0MiQv/u", "clear": "C4EBQw=="}, "desc": "Test-only registry with two explicit valid name/app ID pairs. Named apart from\n`mocks/nfd/contract.algo.ts`'s `MockNfdRegistry`: generated clients share one flat SDK directory.", "events": [], "networks": {}, "source": {"approval": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYXJjNC9pbmRleC5kLnRzOjpDb250cmFjdC5hcHByb3ZhbFByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICBpbnRjYmxvY2sgMCAxIDggMgogICAgYnl0ZWNibG9jayAiZmlyc3ROYW1lIiAiZmlyc3RBcHBJZCIgInNlY29uZE5hbWUiICJzZWNvbmRBcHBJZCIgImNoZWNrQ291bnQiICJsYXN0Q2hlY2tlZCIgMHgxNTFmN2M3NQogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MTcKICAgIC8vIGV4cG9ydCBjbGFzcyBNb2NrTmZkUGFpclJlZ2lzdHJ5IGV4dGVuZHMgQ29udHJhY3QgewogICAgdHhuIE9uQ29tcGxldGlvbgogICAgIQogICAgYXNzZXJ0CiAgICB0eG4gQXBwbGljYXRpb25JRAogICAgYnogbWFpbl9jcmVhdGVfTm9PcEA4CiAgICBwdXNoYnl0ZXNzIDB4MGQyNjlkNzMgMHhhMTY4MDgwMSAweDcwM2I4Y2U3IDB4NGJlMjJmYzYgLy8gbWV0aG9kICJjb25maWd1cmUoc3RyaW5nLHVpbnQ2NCxzdHJpbmcsdWludDY0KXZvaWQiLCBtZXRob2QgInVzZEluTWljcm9BbGdvKHVpbnQ2NCl1aW50NjQiLCBtZXRob2QgImdldENvbnN0cmFpbnRzKCkodWludDY0LHVpbnQ2NCx1aW50NjQsYWRkcmVzcyx1aW50NjQsdWludDY0LHVpbnQ2NCkiLCBtZXRob2QgImlzVmFsaWROZmRBcHBJZChzdHJpbmcsdWludDY0KWJvb2wiCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAwCiAgICBtYXRjaCBjb25maWd1cmUgdXNkSW5NaWNyb0FsZ28gbWFpbl9nZXRDb25zdHJhaW50c19yb3V0ZUA1IGlzVmFsaWROZmRBcHBJZAogICAgZXJyCgptYWluX2dldENvbnN0cmFpbnRzX3JvdXRlQDU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo1MwogICAgLy8gZ2V0Q29uc3RyYWludHMoKTogQ29uc3RyYWludHMgewogICAgcHVzaGJ5dGVzIGJhc2UzMihDVVBYWTVJQUFBQUFBQUFBQUgyQUFBQUFBQUFBQUFQVUFBQUFBQUFBQUFBQklBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUJZQUFBQUFBQUJHRVdRQUFBQUFBQUFBUVFPNkEpCiAgICBsb2cKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCm1haW5fY3JlYXRlX05vT3BAODoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE3CiAgICAvLyBleHBvcnQgY2xhc3MgTW9ja05mZFBhaXJSZWdpc3RyeSBleHRlbmRzIENvbnRyYWN0IHsKICAgIHB1c2hieXRlcyAweDRjNWM2MWJhIC8vIG1ldGhvZCAiY3JlYXRlKCl2b2lkIgogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMAogICAgbWF0Y2ggY3JlYXRlCiAgICBlcnIKCgovLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo6TW9ja05mZFBhaXJSZWdpc3RyeS5jcmVhdGVbcm91dGluZ10oKSAtPiB2b2lkOgpjcmVhdGU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxOAogICAgLy8gZmlyc3ROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ2ZpcnN0TmFtZScgfSkKICAgIGJ5dGVjXzAgLy8gImZpcnN0TmFtZSIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjI3CiAgICAvLyB0aGlzLmZpcnN0TmFtZS52YWx1ZSA9ICcnCiAgICBwdXNoYnl0ZXMgIiIKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoxOQogICAgLy8gZmlyc3RBcHBJZCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdmaXJzdEFwcElkJyB9KQogICAgYnl0ZWNfMSAvLyAiZmlyc3RBcHBJZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjI4CiAgICAvLyB0aGlzLmZpcnN0QXBwSWQudmFsdWUgPSAwCiAgICBpbnRjXzAgLy8gMAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIwCiAgICAvLyBzZWNvbmROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ3NlY29uZE5hbWUnIH0pCiAgICBieXRlY18yIC8vICJzZWNvbmROYW1lIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MjkKICAgIC8vIHRoaXMuc2Vjb25kTmFtZS52YWx1ZSA9ICcnCiAgICBwdXNoYnl0ZXMgIiIKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoyMQogICAgLy8gc2Vjb25kQXBwSWQgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KHsga2V5OiAnc2Vjb25kQXBwSWQnIH0pCiAgICBieXRlY18zIC8vICJzZWNvbmRBcHBJZCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjMwCiAgICAvLyB0aGlzLnNlY29uZEFwcElkLnZhbHVlID0gMAogICAgaW50Y18wIC8vIDAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoyMgogICAgLy8gY2hlY2tDb3VudCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdjaGVja0NvdW50JyB9KQogICAgYnl0ZWMgNCAvLyAiY2hlY2tDb3VudCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjMxCiAgICAvLyB0aGlzLmNoZWNrQ291bnQudmFsdWUgPSAwCiAgICBpbnRjXzAgLy8gMAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIzCiAgICAvLyBsYXN0Q2hlY2tlZEFwcElkID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ2xhc3RDaGVja2VkJyB9KQogICAgYnl0ZWMgNSAvLyAibGFzdENoZWNrZWQiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czozMgogICAgLy8gdGhpcy5sYXN0Q2hlY2tlZEFwcElkLnZhbHVlID0gMAogICAgaW50Y18wIC8vIDAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoyNQogICAgLy8gQGFiaW1ldGhvZCh7IG9uQ3JlYXRlOiAncmVxdWlyZScgfSkKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCgovLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo6TW9ja05mZFBhaXJSZWdpc3RyeS5jb25maWd1cmVbcm91dGluZ10oKSAtPiB2b2lkOgpjb25maWd1cmU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czozNS00MAogICAgLy8gY29uZmlndXJlKAogICAgLy8gICBmaXJzdE5hbWU6IHN0cmluZywKICAgIC8vICAgZmlyc3RBcHBJZDogdWludDY0LAogICAgLy8gICBzZWNvbmROYW1lOiBzdHJpbmcsCiAgICAvLyAgIHNlY29uZEFwcElkOiB1aW50NjQsCiAgICAvLyApOiB2b2lkIHsKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDEKICAgIGR1cAogICAgaW50Y18wIC8vIDAKICAgIGV4dHJhY3RfdWludDE2IC8vIG9uIGVycm9yOiBpbnZhbGlkIGFycmF5IGxlbmd0aCBoZWFkZXIKICAgIGludGNfMyAvLyAyCiAgICArCiAgICBkaWcgMQogICAgbGVuCiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LmR5bmFtaWNfYXJyYXk8YXJjNC51aW50OD4KICAgIGV4dHJhY3QgMiAwCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAyCiAgICBkdXAKICAgIGxlbgogICAgaW50Y18yIC8vIDgKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQudWludDY0CiAgICBidG9pCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAzCiAgICBkdXAKICAgIGludGNfMCAvLyAwCiAgICBleHRyYWN0X3VpbnQxNiAvLyBvbiBlcnJvcjogaW52YWxpZCBhcnJheSBsZW5ndGggaGVhZGVyCiAgICBpbnRjXzMgLy8gMgogICAgKwogICAgZGlnIDEKICAgIGxlbgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5keW5hbWljX2FycmF5PGFyYzQudWludDg+CiAgICBleHRyYWN0IDIgMAogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgNAogICAgZHVwCiAgICBsZW4KICAgIGludGNfMiAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgYnRvaQogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDEKICAgIC8vIGxvZ2dlZEFzc2VydChUeG4uc2VuZGVyID09PSBHbG9iYWwuY3JlYXRvckFkZHJlc3MsICdlcnJOb3RDcmVhdG9yJykKICAgIHR4biBTZW5kZXIKICAgIGdsb2JhbCBDcmVhdG9yQWRkcmVzcwogICAgPT0KICAgIGJueiBjb25maWd1cmVfYWZ0ZXJfYXNzZXJ0QDMKICAgIHB1c2hieXRlcyAiRVJSOmVyck5vdENyZWF0b3IiCiAgICBsb2cKICAgIGVyciAvLyBFUlI6ZXJyTm90Q3JlYXRvcgoKY29uZmlndXJlX2FmdGVyX2Fzc2VydEAzOgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MTgKICAgIC8vIGZpcnN0TmFtZSA9IEdsb2JhbFN0YXRlPHN0cmluZz4oeyBrZXk6ICdmaXJzdE5hbWUnIH0pCiAgICBieXRlY18wIC8vICJmaXJzdE5hbWUiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo0MgogICAgLy8gdGhpcy5maXJzdE5hbWUudmFsdWUgPSBmaXJzdE5hbWUKICAgIHVuY292ZXIgNAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjE5CiAgICAvLyBmaXJzdEFwcElkID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ2ZpcnN0QXBwSWQnIH0pCiAgICBieXRlY18xIC8vICJmaXJzdEFwcElkIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDMKICAgIC8vIHRoaXMuZmlyc3RBcHBJZC52YWx1ZSA9IGZpcnN0QXBwSWQKICAgIHVuY292ZXIgMwogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIwCiAgICAvLyBzZWNvbmROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ3NlY29uZE5hbWUnIH0pCiAgICBieXRlY18yIC8vICJzZWNvbmROYW1lIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDQKICAgIC8vIHRoaXMuc2Vjb25kTmFtZS52YWx1ZSA9IHNlY29uZE5hbWUKICAgIHVuY292ZXIgMgogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIxCiAgICAvLyBzZWNvbmRBcHBJZCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdzZWNvbmRBcHBJZCcgfSkKICAgIGJ5dGVjXzMgLy8gInNlY29uZEFwcElkIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NDUKICAgIC8vIHRoaXMuc2Vjb25kQXBwSWQudmFsdWUgPSBzZWNvbmRBcHBJZAogICAgc3dhcAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjM1LTQwCiAgICAvLyBjb25maWd1cmUoCiAgICAvLyAgIGZpcnN0TmFtZTogc3RyaW5nLAogICAgLy8gICBmaXJzdEFwcElkOiB1aW50NjQsCiAgICAvLyAgIHNlY29uZE5hbWU6IHN0cmluZywKICAgIC8vICAgc2Vjb25kQXBwSWQ6IHVpbnQ2NCwKICAgIC8vICk6IHZvaWQgewogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjpNb2NrTmZkUGFpclJlZ2lzdHJ5LnVzZEluTWljcm9BbGdvW3JvdXRpbmddKCkgLT4gdm9pZDoKdXNkSW5NaWNyb0FsZ286CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo0OQogICAgLy8gdXNkSW5NaWNyb0FsZ28odXNkQ29zdDogdWludDY0KTogdWludDY0IHsKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDEKICAgIGR1cAogICAgbGVuCiAgICBpbnRjXzIgLy8gOAogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC51aW50NjQKICAgIGJ5dGVjIDYgLy8gMHgxNTFmN2M3NQogICAgc3dhcAogICAgY29uY2F0CiAgICBsb2cKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCgovLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo6TW9ja05mZFBhaXJSZWdpc3RyeS5pc1ZhbGlkTmZkQXBwSWRbcm91dGluZ10oKSAtPiB2b2lkOgppc1ZhbGlkTmZkQXBwSWQ6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo2NQogICAgLy8gaXNWYWxpZE5mZEFwcElkKG5mZE5hbWU6IHN0cmluZywgbmZkQXBwSWQ6IHVpbnQ2NCk6IGJvb2xlYW4gewogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMQogICAgZHVwCiAgICBpbnRjXzAgLy8gMAogICAgZXh0cmFjdF91aW50MTYgLy8gb24gZXJyb3I6IGludmFsaWQgYXJyYXkgbGVuZ3RoIGhlYWRlcgogICAgaW50Y18zIC8vIDIKICAgICsKICAgIGRpZyAxCiAgICBsZW4KICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQuZHluYW1pY19hcnJheTxhcmM0LnVpbnQ4PgogICAgZXh0cmFjdCAyIDAKICAgIGR1cAogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMgogICAgZHVwCiAgICBsZW4KICAgIGludGNfMiAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgYnRvaQogICAgZHVwCiAgICBjb3ZlciAyCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo2NgogICAgLy8gdGhpcy5jaGVja0NvdW50LnZhbHVlICs9IDEKICAgIGludGNfMCAvLyAwCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoyMgogICAgLy8gY2hlY2tDb3VudCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdjaGVja0NvdW50JyB9KQogICAgYnl0ZWMgNCAvLyAiY2hlY2tDb3VudCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjY2CiAgICAvLyB0aGlzLmNoZWNrQ291bnQudmFsdWUgKz0gMQogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBHbG9iYWxTdGF0ZSBleGlzdHMKICAgIGludGNfMSAvLyAxCiAgICArCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czoyMgogICAgLy8gY2hlY2tDb3VudCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6ICdjaGVja0NvdW50JyB9KQogICAgYnl0ZWMgNCAvLyAiY2hlY2tDb3VudCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjY2CiAgICAvLyB0aGlzLmNoZWNrQ291bnQudmFsdWUgKz0gMQogICAgc3dhcAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIzCiAgICAvLyBsYXN0Q2hlY2tlZEFwcElkID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ2xhc3RDaGVja2VkJyB9KQogICAgYnl0ZWMgNSAvLyAibGFzdENoZWNrZWQiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo2NwogICAgLy8gdGhpcy5sYXN0Q2hlY2tlZEFwcElkLnZhbHVlID0gbmZkQXBwSWQKICAgIHN3YXAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo3MAogICAgLy8gKG5mZE5hbWUgPT09IHRoaXMuZmlyc3ROYW1lLnZhbHVlICYmIG5mZEFwcElkID09PSB0aGlzLmZpcnN0QXBwSWQudmFsdWUpIHx8CiAgICBpbnRjXzAgLy8gMAogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MTgKICAgIC8vIGZpcnN0TmFtZSA9IEdsb2JhbFN0YXRlPHN0cmluZz4oeyBrZXk6ICdmaXJzdE5hbWUnIH0pCiAgICBieXRlY18wIC8vICJmaXJzdE5hbWUiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo3MAogICAgLy8gKG5mZE5hbWUgPT09IHRoaXMuZmlyc3ROYW1lLnZhbHVlICYmIG5mZEFwcElkID09PSB0aGlzLmZpcnN0QXBwSWQudmFsdWUpIHx8CiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIEdsb2JhbFN0YXRlIGV4aXN0cwogICAgPT0KICAgIGJ6IGlzVmFsaWROZmRBcHBJZF9vcl9jb250ZEAzCiAgICBpbnRjXzAgLy8gMAogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MTkKICAgIC8vIGZpcnN0QXBwSWQgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KHsga2V5OiAnZmlyc3RBcHBJZCcgfSkKICAgIGJ5dGVjXzEgLy8gImZpcnN0QXBwSWQiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo3MAogICAgLy8gKG5mZE5hbWUgPT09IHRoaXMuZmlyc3ROYW1lLnZhbHVlICYmIG5mZEFwcElkID09PSB0aGlzLmZpcnN0QXBwSWQudmFsdWUpIHx8CiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIEdsb2JhbFN0YXRlIGV4aXN0cwogICAgZGlnIDEKICAgID09CiAgICBibnogaXNWYWxpZE5mZEFwcElkX2Jvb2xfdHJ1ZUA1Cgppc1ZhbGlkTmZkQXBwSWRfb3JfY29udGRAMzoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjcxCiAgICAvLyAobmZkTmFtZSA9PT0gdGhpcy5zZWNvbmROYW1lLnZhbHVlICYmIG5mZEFwcElkID09PSB0aGlzLnNlY29uZEFwcElkLnZhbHVlKQogICAgaW50Y18wIC8vIDAKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9uZmQtcmVnaXN0cnkvbW9jay5hbGdvLnRzOjIwCiAgICAvLyBzZWNvbmROYW1lID0gR2xvYmFsU3RhdGU8c3RyaW5nPih7IGtleTogJ3NlY29uZE5hbWUnIH0pCiAgICBieXRlY18yIC8vICJzZWNvbmROYW1lIgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NzEKICAgIC8vIChuZmROYW1lID09PSB0aGlzLnNlY29uZE5hbWUudmFsdWUgJiYgbmZkQXBwSWQgPT09IHRoaXMuc2Vjb25kQXBwSWQudmFsdWUpCiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIEdsb2JhbFN0YXRlIGV4aXN0cwogICAgZGlnIDIKICAgID09CiAgICBieiBpc1ZhbGlkTmZkQXBwSWRfYm9vbF9mYWxzZUA2CiAgICBpbnRjXzAgLy8gMAogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6MjEKICAgIC8vIHNlY29uZEFwcElkID0gR2xvYmFsU3RhdGU8dWludDY0Pih7IGtleTogJ3NlY29uZEFwcElkJyB9KQogICAgYnl0ZWNfMyAvLyAic2Vjb25kQXBwSWQiCiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvbmZkLXJlZ2lzdHJ5L21vY2suYWxnby50czo3MQogICAgLy8gKG5mZE5hbWUgPT09IHRoaXMuc2Vjb25kTmFtZS52YWx1ZSAmJiBuZmRBcHBJZCA9PT0gdGhpcy5zZWNvbmRBcHBJZC52YWx1ZSkKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBhc3NlcnQgLy8gY2hlY2sgR2xvYmFsU3RhdGUgZXhpc3RzCiAgICBkaWcgMQogICAgPT0KICAgIGJ6IGlzVmFsaWROZmRBcHBJZF9ib29sX2ZhbHNlQDYKCmlzVmFsaWROZmRBcHBJZF9ib29sX3RydWVANToKICAgIGludGNfMSAvLyAxCgppc1ZhbGlkTmZkQXBwSWRfYm9vbF9tZXJnZUA3OgogICAgLy8gc21hcnRfY29udHJhY3RzL21vY2tzL25mZC1yZWdpc3RyeS9tb2NrLmFsZ28udHM6NjUKICAgIC8vIGlzVmFsaWROZmRBcHBJZChuZmROYW1lOiBzdHJpbmcsIG5mZEFwcElkOiB1aW50NjQpOiBib29sZWFuIHsKICAgIHB1c2hieXRlcyAweDAwCiAgICBpbnRjXzAgLy8gMAogICAgdW5jb3ZlciAyCiAgICBzZXRiaXQKICAgIGJ5dGVjIDYgLy8gMHgxNTFmN2M3NQogICAgc3dhcAogICAgY29uY2F0CiAgICBsb2cKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCmlzVmFsaWROZmRBcHBJZF9ib29sX2ZhbHNlQDY6CiAgICBpbnRjXzAgLy8gMAogICAgYiBpc1ZhbGlkTmZkQXBwSWRfYm9vbF9tZXJnZUA3Cg==", "clear": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYmFzZS1jb250cmFjdC5kLnRzOjpCYXNlQ29udHJhY3QuY2xlYXJTdGF0ZVByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICBwdXNoaW50IDEKICAgIHJldHVybgo="}, "sourceInfo": {"approval": {"pcOffsetMethod": "none", "sourceInfo": [{"pc": [331], "errorMessage": "ERR:errNotCreator"}, {"pc": [397, 411, 419, 429, 439], "errorMessage": "check GlobalState exists"}, {"pc": [258, 283, 369], "errorMessage": "invalid array length header"}, {"pc": [265, 290, 376], "errorMessage": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>"}, {"pc": [276, 301, 356, 388], "errorMessage": "invalid number of bytes for arc4.uint64"}]}, "clear": {"pcOffsetMethod": "none", "sourceInfo": []}}, "templateVariables": {}}"""
 APP_SPEC = algokit_utils.Arc56Contract.from_json(_APP_SPEC_JSON)
 
 def _parse_abi_args(args: object | None = None) -> list[object] | None:
@@ -64,6 +64,18 @@ def _init_dataclass(cls: type, data: dict) -> object:
             field_values[field.name] = field_value
     return cls(**field_values)
 
+@dataclasses.dataclass(frozen=True)
+class Constraints:
+    """Struct for Constraints"""
+    segmentPlatformCostInUsd: int
+    segmentPlatformCostInAlgo: int
+    maxYearsAllowed: int
+    treasuryAddress: str
+    expiredAuctionDuration: int
+    expiredStartingPrice: int
+    maxMintCarryCost: int
+
+
 @dataclasses.dataclass(frozen=True, kw_only=True)
 class ConfigureArgs:
     """Dataclass for configure arguments"""
@@ -75,6 +87,15 @@ class ConfigureArgs:
     @property
     def abi_method_signature(self) -> str:
         return "configure(string,uint64,string,uint64)void"
+
+@dataclasses.dataclass(frozen=True, kw_only=True)
+class UsdInMicroAlgoArgs:
+    """Dataclass for usd_in_micro_algo arguments"""
+    usdCost: int
+
+    @property
+    def abi_method_signature(self) -> str:
+        return "usdInMicroAlgo(uint64)uint64"
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
 class IsValidNfdAppIdArgs:
@@ -102,6 +123,30 @@ class MockNfdPairRegistryParams:
             **dataclasses.asdict(params),
             "method": "configure(string,uint64,string,uint64)void",
             "args": method_args,
+        }))
+
+    def usd_in_micro_algo(
+        self,
+        args: tuple[int] | UsdInMicroAlgoArgs,
+        params: algokit_utils.CommonAppCallParams | None = None
+    ) -> algokit_utils.AppCallMethodCallParams:
+        method_args = _parse_abi_args(args)
+        params = params or algokit_utils.CommonAppCallParams()
+        return self.app_client.params.call(algokit_utils.AppClientMethodCallParams(**{
+            **dataclasses.asdict(params),
+            "method": "usdInMicroAlgo(uint64)uint64",
+            "args": method_args,
+        }))
+
+    def get_constraints(
+        self,
+        params: algokit_utils.CommonAppCallParams | None = None
+    ) -> algokit_utils.AppCallMethodCallParams:
+    
+        params = params or algokit_utils.CommonAppCallParams()
+        return self.app_client.params.call(algokit_utils.AppClientMethodCallParams(**{
+            **dataclasses.asdict(params),
+            "method": "getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)",
         }))
 
     def is_valid_nfd_app_id(
@@ -154,6 +199,30 @@ class MockNfdPairRegistryCreateTransactionParams:
             **dataclasses.asdict(params),
             "method": "configure(string,uint64,string,uint64)void",
             "args": method_args,
+        }))
+
+    def usd_in_micro_algo(
+        self,
+        args: tuple[int] | UsdInMicroAlgoArgs,
+        params: algokit_utils.CommonAppCallParams | None = None
+    ) -> algokit_utils.BuiltTransactions:
+        method_args = _parse_abi_args(args)
+        params = params or algokit_utils.CommonAppCallParams()
+        return self.app_client.create_transaction.call(algokit_utils.AppClientMethodCallParams(**{
+            **dataclasses.asdict(params),
+            "method": "usdInMicroAlgo(uint64)uint64",
+            "args": method_args,
+        }))
+
+    def get_constraints(
+        self,
+        params: algokit_utils.CommonAppCallParams | None = None
+    ) -> algokit_utils.BuiltTransactions:
+    
+        params = params or algokit_utils.CommonAppCallParams()
+        return self.app_client.create_transaction.call(algokit_utils.AppClientMethodCallParams(**{
+            **dataclasses.asdict(params),
+            "method": "getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)",
         }))
 
     def is_valid_nfd_app_id(
@@ -210,6 +279,36 @@ class MockNfdPairRegistrySend:
         }), send_params=send_params)
         parsed_response = response
         return typing.cast(algokit_utils.SendAppTransactionResult[None], parsed_response)
+
+    def usd_in_micro_algo(
+        self,
+        args: tuple[int] | UsdInMicroAlgoArgs,
+        params: algokit_utils.CommonAppCallParams | None = None,
+        send_params: algokit_utils.SendParams | None = None
+    ) -> algokit_utils.SendAppTransactionResult[int]:
+        method_args = _parse_abi_args(args)
+        params = params or algokit_utils.CommonAppCallParams()
+        response = self.app_client.send.call(algokit_utils.AppClientMethodCallParams(**{
+            **dataclasses.asdict(params),
+            "method": "usdInMicroAlgo(uint64)uint64",
+            "args": method_args,
+        }), send_params=send_params)
+        parsed_response = response
+        return typing.cast(algokit_utils.SendAppTransactionResult[int], parsed_response)
+
+    def get_constraints(
+        self,
+        params: algokit_utils.CommonAppCallParams | None = None,
+        send_params: algokit_utils.SendParams | None = None
+    ) -> algokit_utils.SendAppTransactionResult[Constraints]:
+    
+        params = params or algokit_utils.CommonAppCallParams()
+        response = self.app_client.send.call(algokit_utils.AppClientMethodCallParams(**{
+            **dataclasses.asdict(params),
+            "method": "getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)",
+        }), send_params=send_params)
+        parsed_response = dataclasses.replace(response, abi_return=_init_dataclass(Constraints, typing.cast(dict, response.abi_return))) # type: ignore
+        return typing.cast(algokit_utils.SendAppTransactionResult[Constraints], parsed_response)
 
     def is_valid_nfd_app_id(
         self,
@@ -497,6 +596,18 @@ class MockNfdPairRegistryClient:
     @typing.overload
     def decode_return_value(
         self,
+        method: typing.Literal["usdInMicroAlgo(uint64)uint64"],
+        return_value: algokit_utils.ABIReturn | None
+    ) -> int | None: ...
+    @typing.overload
+    def decode_return_value(
+        self,
+        method: typing.Literal["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"],
+        return_value: algokit_utils.ABIReturn | None
+    ) -> Constraints | None: ...
+    @typing.overload
+    def decode_return_value(
+        self,
         method: typing.Literal["isValidNfdAppId(string,uint64)bool"],
         return_value: algokit_utils.ABIReturn | None
     ) -> bool | None: ...
@@ -517,7 +628,7 @@ class MockNfdPairRegistryClient:
         self,
         method: str,
         return_value: algokit_utils.ABIReturn | None
-    ) -> algokit_utils.ABIValue | algokit_utils.ABIStruct | None | bool:
+    ) -> algokit_utils.ABIValue | algokit_utils.ABIStruct | Constraints | None | bool | int:
         """Decode ABI return value for the given method."""
         if return_value is None:
             return None
@@ -721,6 +832,45 @@ class MockNfdPairRegistryFactoryCreateParams:
             compilation_params=compilation_params
         )
 
+    def usd_in_micro_algo(
+        self,
+        args: tuple[int] | UsdInMicroAlgoArgs,
+        *,
+        params: algokit_utils.CommonAppCallCreateParams | None = None,
+        compilation_params: algokit_utils.AppClientCompilationParams | None = None
+    ) -> algokit_utils.AppCreateMethodCallParams:
+        """Creates a new instance using the usdInMicroAlgo(uint64)uint64 ABI method"""
+        params = params or algokit_utils.CommonAppCallCreateParams()
+        return self.app_factory.params.create(
+            algokit_utils.AppFactoryCreateMethodCallParams(
+                **{
+                **dataclasses.asdict(params),
+                "method": "usdInMicroAlgo(uint64)uint64",
+                "args": _parse_abi_args(args),
+                }
+            ),
+            compilation_params=compilation_params
+        )
+
+    def get_constraints(
+        self,
+        *,
+        params: algokit_utils.CommonAppCallCreateParams | None = None,
+        compilation_params: algokit_utils.AppClientCompilationParams | None = None
+    ) -> algokit_utils.AppCreateMethodCallParams:
+        """Creates a new instance using the getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64) ABI method"""
+        params = params or algokit_utils.CommonAppCallCreateParams()
+        return self.app_factory.params.create(
+            algokit_utils.AppFactoryCreateMethodCallParams(
+                **{
+                **dataclasses.asdict(params),
+                "method": "getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)",
+                "args": None,
+                }
+            ),
+            compilation_params=compilation_params
+        )
+
     def is_valid_nfd_app_id(
         self,
         args: tuple[str, int] | IsValidNfdAppIdArgs,
@@ -912,6 +1062,41 @@ class MockNfdPairRegistryComposer:
         self._result_mappers.append(
             lambda v: self.client.decode_return_value(
                 "configure(string,uint64,string,uint64)void", v
+            )
+        )
+        return self
+
+    def usd_in_micro_algo(
+        self,
+        args: tuple[int] | UsdInMicroAlgoArgs,
+        params: algokit_utils.CommonAppCallParams | None = None
+    ) -> "MockNfdPairRegistryComposer":
+        self._composer.add_app_call_method_call(
+            self.client.params.usd_in_micro_algo(
+                args=args,
+                params=params,
+            )
+        )
+        self._result_mappers.append(
+            lambda v: self.client.decode_return_value(
+                "usdInMicroAlgo(uint64)uint64", v
+            )
+        )
+        return self
+
+    def get_constraints(
+        self,
+        params: algokit_utils.CommonAppCallParams | None = None
+    ) -> "MockNfdPairRegistryComposer":
+        self._composer.add_app_call_method_call(
+            self.client.params.get_constraints(
+                
+                params=params,
+            )
+        )
+        self._result_mappers.append(
+            lambda v: self.client.decode_return_value(
+                "getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)", v
             )
         )
         return self
