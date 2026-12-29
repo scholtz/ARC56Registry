@@ -40,6 +40,7 @@ from . import DemoContract_bfe58844 as DemoContract_bfe58844
 from . import ContractTwo_ccafeb6d as ContractTwo_ccafeb6d
 from . import ContractOne_954a919f as ContractOne_954a919f
 from . import CommaOperatorTest_f3165092 as CommaOperatorTest_f3165092
+from . import CompileAllocationOverrides_a0ab6a12 as CompileAllocationOverrides_a0ab6a12
 from . import ConstLiteralsAlgo_c39adf6f as ConstLiteralsAlgo_c39adf6f
 from . import DestructuredParamsAlgo_0de6adfe as DestructuredParamsAlgo_0de6adfe
 from . import DestructuringIterators_68637913 as DestructuringIterators_68637913
@@ -158,6 +159,7 @@ from . import DemoContract_677265b8 as DemoContract_677265b8
 from . import ContractTwo_6c945585 as ContractTwo_6c945585
 from . import ContractOne_809ca589 as ContractOne_809ca589
 from . import CommaOperatorTest_725b0a1c as CommaOperatorTest_725b0a1c
+from . import CompileAllocationOverrides_192aa720 as CompileAllocationOverrides_192aa720
 from . import ConstLiteralsAlgo_ac7cc36e as ConstLiteralsAlgo_ac7cc36e
 from . import DestructuredParamsAlgo_8f58e7e6 as DestructuredParamsAlgo_8f58e7e6
 from . import DestructuringIterators_1a5b6da4 as DestructuringIterators_1a5b6da4
@@ -276,6 +278,7 @@ from . import DemoContract_902ca881 as DemoContract_902ca881
 from . import ContractTwo_88e4787d as ContractTwo_88e4787d
 from . import ContractOne_ca673d4b as ContractOne_ca673d4b
 from . import CommaOperatorTest_50c1079f as CommaOperatorTest_50c1079f
+from . import CompileAllocationOverrides_ae0f822f as CompileAllocationOverrides_ae0f822f
 from . import ConstLiteralsAlgo_cb7c7313 as ConstLiteralsAlgo_cb7c7313
 from . import DestructuredParamsAlgo_f18d81f8 as DestructuredParamsAlgo_f18d81f8
 from . import DestructuringIterators_254b61c9 as DestructuringIterators_254b61c9
