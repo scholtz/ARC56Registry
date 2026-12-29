@@ -21,13 +21,13 @@ Need help integrating with the registry or its generated clients? Join us on
 <!-- LIVE-STATS:START -->
 | Metric | Count |
 | --- | ---: |
-| ARC-56 links found | 17,819 |
+| ARC-56 links found | 17,822 |
 | Repositories containing ARC-56 links | 614 |
-| NuGet packages published | 612 |
+| NuGet packages published | 614 |
 | npm packages published | 562 |
-| PyPI packages published | 485 |
+| PyPI packages published | 489 |
 
-_Last updated 2026-12-28 12:24 UTC by `scripts/update_arc56_links.py`. Historical snapshots (for charting growth over time): [arc56_stats_history.csv](arc56_stats_history.csv)._
+_Last updated 2026-12-29 11:57 UTC by `scripts/update_arc56_links.py`. Historical snapshots (for charting growth over time): [arc56_stats_history.csv](arc56_stats_history.csv)._
 <!-- LIVE-STATS:END -->
 
 Regenerated daily as the last step of [`scripts/update_arc56_links.py`](scripts/update_arc56_links.py)
